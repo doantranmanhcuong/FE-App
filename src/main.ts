@@ -1,16 +1,13 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { AppComponent } from './app/app.component';
-import { provideRouter } from '@angular/router';
-import { routes } from './app/app.routes';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { importProvidersFrom } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { ApiInterceptor } from './app/core/services/api.interceptor';
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';  
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideRouter(routes),
-    provideHttpClient(withInterceptorsFromDi([ApiInterceptor])),
+    provideRouter(routes, withComponentInputBinding()),
     importProvidersFrom(BrowserAnimationsModule)
   ]
-});
+}).catch(err => console.error(err));
